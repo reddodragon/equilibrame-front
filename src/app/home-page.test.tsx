@@ -1,0 +1,40 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import HomePage from "@/app/(public)/page";
+
+function renderHomePage(): string {
+  return renderToStaticMarkup(<HomePage />);
+}
+
+describe("home-experience", () => {
+  it("mantiene el orden estructural de la home aprobada", () => {
+    const markup = renderHomePage();
+
+    const heroIndex = markup.indexOf("El arte de");
+    const benefitsIndex = markup.indexOf("ENVÍO GRATIS A PARTIR DE $50.000");
+    const entrepreneurIndex = markup.indexOf("Unite como emprendedor");
+    const featuredIndex = markup.indexOf("Nuestras elecciones");
+    const categoriesIndex = markup.indexOf("Rituales de bienestar");
+    const essenceIndex = markup.indexOf("Nuestra esencia.");
+
+    expect(heroIndex).toBeGreaterThan(-1);
+    expect(benefitsIndex).toBeGreaterThan(heroIndex);
+    expect(entrepreneurIndex).toBeGreaterThan(benefitsIndex);
+    expect(featuredIndex).toBeGreaterThan(entrepreneurIndex);
+    expect(categoriesIndex).toBeGreaterThan(featuredIndex);
+    expect(essenceIndex).toBeGreaterThan(categoriesIndex);
+  });
+
+  it("expone los textos y enlaces clave definidos por diseño", () => {
+    const markup = renderHomePage();
+
+    expect(markup).toContain("SOLICITAR LISTA");
+    expect(markup).toContain("UNIRSE AHORA");
+    expect(markup).toContain('href="/mayoristas"');
+    expect(markup).toContain('href="/revendedores"');
+    expect(markup).toContain('href="/tienda?category=perfumes"');
+    expect(markup).toContain('href="/nosotros"');
+    expect(markup).toContain("Seguinos en Instagram");
+    expect(markup).toContain('href="https://instagram.com/equilibrame.ar"');
+  });
+});
