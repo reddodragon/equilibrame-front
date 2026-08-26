@@ -1,11 +1,12 @@
 import * as React from "react";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HomePageView } from "@/components/home/home-page";
+import { renderWithQueryClient } from "@/test/render-with-query-client";
 
 describe("HomePageView", () => {
   it("presenta la propuesta para revendedores y sus beneficios", () => {
-    render(<HomePageView />);
+    renderWithQueryClient(<HomePageView />);
 
     expect(
       screen.getByRole("heading", { name: "Convertite en revendedor" })

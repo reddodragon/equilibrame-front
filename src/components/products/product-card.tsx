@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Heart } from "lucide-react";
-import { type Product } from "@/lib/products-data";
+import type { CatalogProduct } from "@/types/catalog";
 import { useCartStore } from "@/stores/cart-store";
 
 const priceFormatter = new Intl.NumberFormat("es-AR", {
@@ -12,7 +12,7 @@ const priceFormatter = new Intl.NumberFormat("es-AR", {
   maximumFractionDigits: 0,
 });
 
-export function ProductCard({ product }: { product: Product }): React.ReactNode {
+export function ProductCard({ product }: { product: CatalogProduct }): React.ReactNode {
   const isInCart = useCartStore((state) =>
     state.items.some((item) => item.id === product.id)
   );

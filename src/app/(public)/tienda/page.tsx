@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/products/product-card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { CATEGORIES, PRODUCTS, SCENT_PROFILES } from "@/lib/products-data";
+import { useCatalogFilters, useCategories, useProducts } from "@/hooks/use-catalog";
 import { cn } from "@/lib/utils";
 
 export default function TiendaPage() {
@@ -13,29 +13,34 @@ export default function TiendaPage() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const categoryFromUrl = searchParams.get("category");
-  const validCategory = CATEGORIES.some((category) => category.slug === categoryFromUrl)
-    ? categoryFromUrl!
-    : "todos";
-  const selectedCategory = validCategory;
+  const selectedCategory = categoryFromUrl ?? "todos";
   const [selectedScent, setSelectedScent] = React.useState("todos");
   const [searchQuery, setSearchQuery] = React.useState("");
-
-  const filteredProducts = React.useMemo(() => {
-    const normalizedQuery = searchQuery.trim().toLowerCase();
-
-    return PRODUCTS.filter((product) => {
-      const matchesCategory =
-        selectedCategory === "todos" || product.category === selectedCategory;
-      const matchesScent =
-        selectedScent === "todos" || product.scentProfile === selectedScent;
-      const matchesSearch =
-        !normalizedQuery ||
-        product.name.toLowerCase().includes(normalizedQuery) ||
-        product.description.toLowerCase().includes(normalizedQuery);
-
-      return matchesCategory && matchesScent && matchesSearch;
-    });
-  }, [searchQuery, selectedCategory, selectedScent]);
+  const deferredSearchQuery = React.useDeferredValue(searchQuery.trim());
+  const categoriesQuery = useCategories();
+  const filtersQuery = useCatalogFilters();
+  const productQuery = React.useMemo(
+    () => ({
+      category: selectedCategory === "todos" ? undefined : selectedCategory,
+      scentProfile: selectedScent === "todos" ? undefined : selectedScent,
+      search: deferredSearchQuery || undefined,
+      limit: 100,
+    }),
+    [deferredSearchQuery, selectedCategory, selectedScent]
+  );
+  const productsQuery = useProducts(productQuery);
+  const categories = React.useMemo(
+    () => [{ id: "all", slug: "todos", name: "Todos" }, ...(categoriesQuery.data ?? [])],
+    [categoriesQuery.data]
+  );
+  const scentProfiles = React.useMemo(
+    () => [
+      { slug: "todos", name: "Todos los Aromas" },
+      ...(filtersQuery.data?.scentProfiles ?? []),
+    ],
+    [filtersQuery.data]
+  );
+  const products = productsQuery.data?.items ?? [];
 
   function selectCategory(category: string) {
     const nextSearchParams = new URLSearchParams(searchParams.toString());
@@ -74,7 +79,7 @@ export default function TiendaPage() {
                 Explorá por categoría
               </legend>
               <div className="flex flex-wrap justify-center gap-2.5 md:gap-3">
-                {CATEGORIES.map((category) => (
+                {categories.map((category) => (
                   <button
                     key={category.slug}
                     type="button"
@@ -129,7 +134,7 @@ export default function TiendaPage() {
                   onChange={(event) => setSelectedScent(event.target.value)}
                   controlClassName="border-surface-container shadow-none"
                 >
-                  {SCENT_PROFILES.map((scent) => (
+                  {scentProfiles.map((scent) => (
                     <option key={scent.slug} value={scent.slug}>
                       {scent.name}
                     </option>
@@ -142,17 +147,40 @@ export default function TiendaPage() {
                   role="status"
                   className="whitespace-nowrap text-sm text-on-surface-variant"
                 >
-                  <strong className="font-semibold text-primary">{filteredProducts.length}</strong>{" "}
-                  {filteredProducts.length === 1 ? "resultado" : "resultados"}
+                  {productsQuery.isPending ? (
+                    "Cargando productos..."
+                  ) : (
+                    <>
+                      <strong className="font-semibold text-primary">
+                        {productsQuery.data?.total ?? 0}
+                      </strong>{" "}
+                      {productsQuery.data?.total === 1 ? "resultado" : "resultados"}
+                    </>
+                  )}
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {filteredProducts.length ? (
+        {productsQuery.isPending ? (
+          <div className="py-16 text-center text-sm text-on-surface-variant">
+            Cargando catálogo...
+          </div>
+        ) : productsQuery.isError ? (
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-6 py-12 text-center" role="alert">
+            <h2 className="font-display text-3xl text-primary">No pudimos cargar el catálogo</h2>
+            <button
+              type="button"
+              className="mt-4 text-sm font-semibold text-accent-warm underline underline-offset-4"
+              onClick={() => void productsQuery.refetch()}
+            >
+              Reintentar
+            </button>
+          </div>
+        ) : products.length ? (
           <div className="grid items-stretch gap-8 md:grid-cols-2 xl:grid-cols-4">
-            {filteredProducts.map((product) => (
+            {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

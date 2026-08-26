@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, ChevronRight, User } from "lucide-react";
-import { CATEGORIES } from "@/lib/products-data";
+import { useCategories } from "@/hooks/use-catalog";
 
 // Detalle botánico decorativo para el pie del sidebar
 function SidebarBotanicalDecor({ className }: { className?: string }) {
@@ -64,6 +64,7 @@ interface SidebarMenuProps {
 
 export function SidebarMenu({ isOpen, onClose }: SidebarMenuProps) {
   const pathname = usePathname();
+  const categoriesQuery = useCategories();
 
   // Bloquear el scroll del body de la página mientras el sidebar está abierto
   React.useEffect(() => {
@@ -77,7 +78,7 @@ export function SidebarMenu({ isOpen, onClose }: SidebarMenuProps) {
     };
   }, [isOpen]);
 
-  const productCategories = CATEGORIES.filter((cat) => cat.slug !== "todos");
+  const productCategories = categoriesQuery.data ?? [];
 
   const appLinks = [
     { href: "/tienda", name: "Ver toda la tienda" },
@@ -140,6 +141,11 @@ export function SidebarMenu({ isOpen, onClose }: SidebarMenuProps) {
               Nuestras Líneas
             </h3>
             <nav className="flex flex-col gap-1">
+              {categoriesQuery.isPending ? (
+                <p className="px-4 py-3 text-xs text-on-surface-variant">
+                  Cargando líneas...
+                </p>
+              ) : null}
               {productCategories.map((cat) => {
                 const href = `/tienda?category=${cat.slug}`;
 

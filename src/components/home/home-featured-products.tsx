@@ -3,14 +3,14 @@
 import * as React from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/products/product-card";
-import { HOME_FEATURED_PRODUCT_IDS, PRODUCTS, type Product } from "@/lib/products-data";
+import { useProducts } from "@/hooks/use-catalog";
 
-const featuredProducts = HOME_FEATURED_PRODUCT_IDS.map((productId) =>
-  PRODUCTS.find((product) => product.id === productId)
-).filter((product): product is Product => Boolean(product));
+const FEATURED_PRODUCTS_QUERY = { featured: true, limit: 5 } as const;
 
 export function HomeFeaturedProductsSection(): React.ReactNode {
   const carouselRef = React.useRef<HTMLDivElement>(null);
+  const productsQuery = useProducts(FEATURED_PRODUCTS_QUERY);
+  const featuredProducts = productsQuery.data?.items ?? [];
 
   const scrollCarousel = React.useCallback((direction: -1 | 1) => {
     const carousel = carouselRef.current;
@@ -85,11 +85,19 @@ export function HomeFeaturedProductsSection(): React.ReactNode {
           aria-label="Productos destacados"
           className="grid snap-x snap-mandatory auto-cols-[86%] grid-flow-col gap-6 overflow-x-auto overscroll-x-contain scroll-smooth pt-4 pb-6 [scrollbar-width:none] md:auto-cols-[calc((100%_-_1.5rem)/2)] xl:auto-cols-[calc((100%_-_6rem)/4)] xl:gap-8 [&::-webkit-scrollbar]:hidden"
         >
-          {featuredProducts.map((product) => (
-            <div key={product.id} className="snap-start">
-              <ProductCard product={product} />
-            </div>
-          ))}
+          {productsQuery.isPending ? (
+            <p className="py-12 text-sm text-accent-mint">Cargando selección...</p>
+          ) : productsQuery.isError ? (
+            <p className="py-12 text-sm text-accent-mint">
+              La selección no está disponible en este momento.
+            </p>
+          ) : (
+            featuredProducts.map((product) => (
+              <div key={product.id} className="snap-start">
+                <ProductCard product={product} />
+              </div>
+            ))
+          )}
         </div>
       </div>
     </section>

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { PRODUCTS } from "@/lib/products-data";
+import { ApiError } from "@/lib/api-client";
+import { catalogService } from "@/services/catalog-service";
 import { DetailInteraction } from "./detail-interaction";
 import { ProductCarousel } from "@/components/products/product-carousel";
 import { ProductInfoAccordion } from "@/components/products/product-info-accordion";
@@ -12,21 +13,19 @@ const priceFormatter = new Intl.NumberFormat("es-AR", {
   maximumFractionDigits: 0,
 });
 
-export async function generateStaticParams() {
-  return PRODUCTS.map((product) => ({ id: product.id }));
-}
-
 export default async function ProductDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = PRODUCTS.find((candidate) => candidate.id === id);
+  const product = await catalogService.getProduct(id).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
 
-  if (!product) {
-    notFound();
-  }
+    throw error;
+  });
 
   return (
     <div className="bg-surface">
@@ -41,14 +40,16 @@ export default async function ProductDetailPage({
 
         <div className="mt-10 grid items-start gap-12 lg:grid-cols-[500px_600px] lg:justify-center lg:gap-14 xl:gap-20">
           <ProductCarousel
-            images={product.images || [product.imageUrl]}
+            images={product.images.length ? product.images : [product.imageUrl]}
             name={product.name}
           />
 
           <section className="flex flex-col gap-6">
             <div className="space-y-3">
               <p className="font-label text-xs font-bold uppercase tracking-[0.16em] text-accent-warm">
-                {product.category === "perfumes" ? "Perfumes de autor" : product.scentProfile}
+                {product.category.slug === "perfumes"
+                  ? "Perfumes de autor"
+                  : product.scentProfile}
               </p>
               <h1 className="font-display text-5xl font-medium leading-tight text-primary">
                 {product.name}
@@ -68,9 +69,9 @@ export default async function ProductDetailPage({
             </p>
 
             <ProductInfoAccordion
-              notes={product.notes}
-              usageInstructions={product.usageInstructions}
-              ritual={product.ritual}
+              notes={product.notes ?? undefined}
+              usageInstructions={product.usageInstructions ?? undefined}
+              ritual={product.ritual ?? undefined}
             />
 
             <DetailInteraction

@@ -1,9 +1,15 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import HomePage from "@/app/(public)/page";
 
 function renderHomePage(): string {
-  return renderToStaticMarkup(<HomePage />);
+  const queryClient = new QueryClient();
+  return renderToStaticMarkup(
+    <QueryClientProvider client={queryClient}>
+      <HomePage />
+    </QueryClientProvider>
+  );
 }
 
 describe("home-experience", () => {
