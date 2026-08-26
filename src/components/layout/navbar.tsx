@@ -1,90 +1,109 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Search, ShoppingBag, User, Menu, X } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { MobileMenu } from "@/components/layout/mobile-menu";
+import { Menu, Search, ShoppingBag, User } from "lucide-react";
 import { useCartCount } from "@/hooks/use-cart-count";
-import { useScrollState } from "@/hooks/use-scroll-state";
-import { publicNavLinks } from "@/types/navigation";
+import { useCartStore } from "@/stores/cart-store";
+import { SidebarMenu } from "@/components/layout/sidebar-menu";
+
+const desktopLinks = [
+  { href: "/tienda", name: "Productos" },
+  { href: "/novedades", name: "Novedades" },
+  { href: "/nosotros", name: "Nosotros" },
+  { href: "/revendedores", name: "Sumate" },
+];
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const pathname = usePathname();
+  const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
   const cartItemCount = useCartCount();
-  const isScrolled = useScrollState();
+  const setIsOpenStore = useCartStore((state) => state.setIsOpen);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300 border-b border-transparent",
-        isScrolled
-          ? "bg-surface/80 backdrop-blur-md border-surface-container shadow-sm"
-          : "bg-transparent"
-      )}
-    >
-      <div className="max-w-[var(--spacing-container)] mx-auto flex h-20 items-center justify-between px-5 md:px-16">
-        {/* Logo */}
-        <Link href="/" className="font-display text-3xl font-semibold tracking-wider text-primary">
-          Equli
-        </Link>
+    <header className="sticky top-0 z-50 w-full border-b border-surface-container bg-surface/95 backdrop-blur-md">
+      <div className="relative mx-auto flex h-[76px] w-full max-w-[1920px] items-center justify-between px-5 md:px-14">
+        <div className="hidden flex-1 items-center gap-6 md:flex">
+          <button
+            type="button"
+            onClick={() => setIsSidebarOpen(true)}
+            className="flex items-center gap-2 text-accent-warm hover:text-primary transition-colors font-label text-[11px] font-bold uppercase tracking-[0.2em] cursor-pointer animate-fade-in"
+            aria-label="Abrir menú de categorías y navegación"
+          >
+            <Menu className="h-4.5 w-4.5" />
+            Menú
+          </button>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-8">
-          {publicNavLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
+          <span className="h-4 w-px bg-surface-container/80" />
+
+          <nav className="flex items-center gap-8" aria-label="Navegación principal">
+            {desktopLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={cn(
-                  "font-body text-sm font-medium transition-colors hover:text-primary",
-                  isActive ? "text-primary border-b-2 border-primary pb-1" : "text-on-surface-variant"
-                )}
+                className="font-label text-[11px] font-bold uppercase tracking-[0.2em] text-accent-warm transition-colors hover:text-primary"
               >
                 {link.name}
               </Link>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
+        </div>
 
-        {/* Right side actions */}
-        <div className="flex items-center gap-4">
-          <Button variant="text" className="p-2 text-on-surface-variant" aria-label="Buscar">
+        <Link
+          href="/"
+          className="md:absolute md:left-1/2 md:-translate-x-1/2 flex items-center justify-center cursor-pointer"
+        >
+          <Image
+            src="/Logo Horizontal.svg"
+            alt="Equilíbrame"
+            width={220}
+            height={40}
+            className="h-7 sm:h-8 w-auto object-contain transition-transform duration-300 hover:scale-[1.02]"
+          />
+        </Link>
+
+        <div className="flex flex-1 items-center justify-end gap-2 md:gap-4">
+          <button
+            type="button"
+            className="hidden h-10 w-10 items-center justify-center text-on-surface transition-colors hover:text-accent-warm md:inline-flex"
+            aria-label="Buscar"
+          >
             <Search className="h-5 w-5" />
-          </Button>
-          
-          <Link href="/login" className="p-2 text-on-surface-variant hover:text-primary transition-colors" aria-label="Mi cuenta">
-            <User className="h-5 w-5" />
+          </button>
+          <Link
+            href="/login"
+            className="hidden h-10 w-10 items-center justify-center text-on-surface transition-colors hover:text-accent-warm md:inline-flex"
+            aria-label="Mi cuenta"
+          >
+            <User className="h-[18px] w-[18px]" />
           </Link>
-          
-          <Link href="/cart" className="p-2 text-on-surface-variant hover:text-primary transition-colors relative" aria-label="Carrito de compras">
+          <button
+            type="button"
+            onClick={() => setIsOpenStore(true)}
+            className="relative inline-flex h-10 w-10 items-center justify-center text-on-surface transition-colors hover:text-accent-warm"
+            aria-label="Carrito de compras"
+          >
             <ShoppingBag className="h-5 w-5" />
-            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-accent-warm text-[10px] font-bold text-white">
-              {cartItemCount}
-            </span>
-          </Link>
-
-          {/* Mobile menu trigger */}
-          <Button
-            variant="text"
-            className="p-2 text-on-surface-variant md:hidden"
-            onClick={() => setIsOpen(!isOpen)}
+            {cartItemCount > 0 ? (
+              <span className="absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#d32f2f] px-1 font-label text-[10px] font-bold text-white">
+                {cartItemCount}
+              </span>
+            ) : null}
+          </button>
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center text-on-surface md:hidden cursor-pointer"
+            onClick={() => setIsSidebarOpen(true)}
             aria-label="Abrir menú"
           >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+            <Menu className="h-6 w-6" />
+          </button>
         </div>
       </div>
 
-      <MobileMenu
-        isOpen={isOpen}
-        pathname={pathname}
-        links={publicNavLinks}
-        onNavigate={() => setIsOpen(false)}
+      <SidebarMenu
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
     </header>
   );
