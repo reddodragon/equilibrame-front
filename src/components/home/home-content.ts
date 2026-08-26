@@ -12,20 +12,9 @@ export interface HomeBenefit {
   label: string;
 }
 
-export interface HomePathOption {
+export interface HomeResellerBenefit {
   title: string;
   description: string;
-  ctaLabel: string;
-  href: string;
-}
-
-export interface HomeFeaturedProduct {
-  name: string;
-  description: string;
-  price: string;
-  href: string;
-  imageUrl: string;
-  highlight?: boolean;
 }
 
 export interface HomeCategoryTile {
@@ -68,58 +57,18 @@ export const homeBenefits: HomeBenefit[] = [
   },
 ];
 
-export const entrepreneurPaths: HomePathOption[] = [
+export const resellerBenefits: HomeResellerBenefit[] = [
   {
-    title: "COMPRA MAYORISTA",
-    description: "Ideal para locales o spas que deseen incorporar nuestra línea.",
-    ctaLabel: "SOLICITAR LISTA",
-    href: "/mayoristas",
+    title: "HASTA 40% DE DESCUENTO",
+    description: "Accedé a precios especiales para hacer crecer tu margen en cada venta.",
   },
   {
-    title: "SÉ REVENDEDOR",
-    description: "Iniciá tu negocio vendiendo nuestros productos por catálogo.",
-    ctaLabel: "UNIRSE AHORA",
-    href: "/revendedores",
-  },
-];
-
-export const featuredProducts: HomeFeaturedProduct[] = [
-  {
-    name: "Aroma textil calma",
-    description:
-      "Aromatizante para ropa y ambientes con notas suaves para equilibrar la rutina.",
-    price: "$18.900",
-    href: "/tienda",
-    imageUrl:
-      "https://images.unsplash.com/photo-1635870224044-b508144c710c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-    highlight: true,
+    title: "COMBOS EXCLUSIVOS PARA EMPEZAR",
+    description: "Elegí propuestas pensadas para comenzar con una inversión accesible.",
   },
   {
-    name: "Bruma de lino imperial",
-    description:
-      "Fragancia envolvente para textiles con salida limpia y fondo cálido.",
-    price: "$24.500",
-    href: "/tienda",
-    imageUrl:
-      "https://images.unsplash.com/photo-1636410515179-20af87a59b1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-  },
-  {
-    name: "Vela ritual de noche",
-    description:
-      "Vela aromática pensada para bajar el ritmo y preparar el descanso.",
-    price: "$31.900",
-    href: "/tienda",
-    imageUrl:
-      "https://images.unsplash.com/photo-1651197227567-1f7066bd3d02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
-  },
-  {
-    name: "Difusor aura terracota",
-    description:
-      "Difusor decorativo con presencia cálida para mesas, estantes y recibidores.",
-    price: "$32.900",
-    href: "/tienda",
-    imageUrl:
-      "https://images.unsplash.com/photo-1651197227567-1f7066bd3d02?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    title: "ARMÁ TUS PROPIOS COMBOS",
+    description: "Combiná los productos que prefieras según tu público y tu forma de vender.",
   },
 ];
 

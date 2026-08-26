@@ -12,7 +12,7 @@ describe("home-experience", () => {
 
     const heroIndex = markup.indexOf("El arte de");
     const benefitsIndex = markup.indexOf("ENVÍO GRATIS A PARTIR DE $50.000");
-    const entrepreneurIndex = markup.indexOf("Unite como emprendedor");
+    const entrepreneurIndex = markup.indexOf("Convertite en revendedor");
     const featuredIndex = markup.indexOf("Nuestras elecciones");
     const categoriesIndex = markup.indexOf("Rituales de bienestar");
     const essenceIndex = markup.indexOf("Nuestra esencia.");
@@ -28,10 +28,10 @@ describe("home-experience", () => {
   it("expone los textos y enlaces clave definidos por diseño", () => {
     const markup = renderHomePage();
 
-    expect(markup).toContain("SOLICITAR LISTA");
-    expect(markup).toContain("UNIRSE AHORA");
-    expect(markup).toContain('href="/mayoristas"');
-    expect(markup).toContain('href="/revendedores"');
+    expect(markup).toContain("HASTA 40% DE DESCUENTO");
+    expect(markup).toContain("COMBOS EXCLUSIVOS PARA EMPEZAR");
+    expect(markup).toContain("ARMÁ TUS PROPIOS COMBOS");
+    expect(markup).toContain('href="/login?for=reseller"');
     expect(markup).toContain('href="/tienda?category=perfumes"');
     expect(markup).toContain('href="/nosotros"');
     expect(markup).toContain("Seguinos en Instagram");
