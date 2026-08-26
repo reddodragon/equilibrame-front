@@ -4,25 +4,26 @@ export interface NavigationLink {
 }
 
 export const publicNavLinks: NavigationLink[] = [
-  { name: "Tienda", href: "/tienda" },
-  { name: "Revendedores", href: "/revendedores" },
-  { name: "Mayoristas", href: "/mayoristas" },
+  { name: "Productos", href: "/tienda" },
   { name: "Nosotros", href: "/nosotros" },
+  { name: "Revendedores", href: "/revendedores" },
 ];
 
 export const footerShopLinks: NavigationLink[] = [
-  { name: "Todos los productos", href: "/tienda" },
-  { name: "Perfumes", href: "/tienda?category=perfumes" },
-  { name: "Fragancias del Hogar", href: "/tienda?category=home-fragrances" },
+  { name: "Productos", href: "/tienda" },
+  { name: "Nosotros", href: "/nosotros" },
+  { name: "Sumate", href: "/revendedores" },
+  { name: "Contacto", href: "/#contacto" },
 ];
 
 export const footerBusinessLinks: NavigationLink[] = [
-  { name: "Revendedores", href: "/revendedores" },
-  { name: "Mayoristas", href: "/mayoristas" },
-  { name: "Ingreso Emprendedores", href: "/login" },
+  { name: "Perfumes", href: "/tienda?category=perfumes" },
+  { name: "Difusores", href: "/tienda?category=difusores" },
+  { name: "Lámparas de sal", href: "/tienda?category=lamparas-de-sal" },
+  { name: "Almohadillas", href: "/tienda" },
 ];
 
 export const footerLegalLinks: NavigationLink[] = [
-  { name: "Políticas de Privacidad", href: "/politicas" },
-  { name: "Términos del Servicio", href: "/terminos" },
+  { name: "Términos y condiciones", href: "/terminos" },
+  { name: "Política de privacidad", href: "/politicas" },
 ];

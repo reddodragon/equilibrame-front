@@ -1,36 +1,46 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'King and Queen Demo Regular';
+  src: url('/fonts/King-and-Queen-Demo-Regular.woff2') format('woff2'),
+       url('/fonts/King-and-Queen-Demo-Regular.woff') format('woff'),
+       url('/fonts/King-and-Queen-Demo-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  /* Colors — Luminous Serenity palette */
-  --color-primary: #396660;
-  --color-primary-light: #a1d3c7;
-  --color-primary-container: #a3d2ca;
+  --color-primary: #17362e;
+  --color-primary-light: #A0D2C5;
+  --color-primary-container: #B8DDD6;
   --color-on-primary: #ffffff;
   
   --color-secondary: #6b5c4c;
   --color-secondary-container: #f4dfcb;
   
-  --color-surface: #faf9f5;
-  --color-surface-container: #efeeea;
+  --color-surface: #fcfbfa;
+  --color-surface-container: #e5e2da;
   --color-surface-container-low: #f4f4f0;
   --color-on-surface: #1b1c1a;
   --color-on-surface-variant: #404847;
   
-  --color-accent-warm: #d27d2d;
-  --color-accent-sand: #e8b586;
+  --color-accent-warm: #D27D2D;
+  --color-accent-sand: #E7B487;
   --color-accent-cream: #ebe2d9;
-  --color-accent-mint: #b9ded6;
-  --color-accent-deep: #1f4a40;
-  --color-accent-stone: #576e66;
+  --color-accent-mint: #B8DDD6;
+  --color-accent-mint-light: #A0D2C5;
+  --color-accent-deep: #17362e;
+  --color-accent-stone: #556F64;
   
   --color-error: #ba1a1a;
   
-  /* Typography linked to CSS variables from next/font */
-  --font-display: var(--font-display);
+  --font-display: 'King and Queen Demo Regular', var(--font-display);
   --font-body: var(--font-body);
+  --font-label: var(--font-label);
   
   /* Spacing */
-  --spacing-container: 1280px;
+  --spacing-container: 1504px;
   --spacing-section: 80px;
   --spacing-section-mobile: 48px;
   
@@ -45,16 +55,17 @@
 }
 
 @utility btn-primary {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background-color: var(--color-accent-mint);
+  color: var(--color-primary);
   border-radius: var(--radius-pill);
   padding: 0.75rem 1.5rem;
   font-family: var(--font-body);
   font-weight: 600;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
   
   &:hover {
-    background-color: var(--color-accent-deep);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
   }
 }
 
@@ -86,6 +97,21 @@ body {
   color: var(--color-on-surface);
   font-family: var(--font-body);
   margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+.font-label {
+  font-family: var(--font-label);
 }
 
 h1, h2, h3, h4, h5, h6 {

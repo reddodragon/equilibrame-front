@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, EB_Garamond, Montserrat } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
@@ -9,9 +9,15 @@ const displayFont = EB_Garamond({
   display: "swap",
 });
 
-const bodyFont = Plus_Jakarta_Sans({
+const bodyFont = Montserrat({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
+});
+
+const labelFont = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-label",
   display: "swap",
 });
 
@@ -26,7 +32,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html
+      lang="es"
+      className={`${displayFont.variable} ${bodyFont.variable} ${labelFont.variable}`}
+    >
       <body>
         <AppProviders>{children}</AppProviders>
       </body>
