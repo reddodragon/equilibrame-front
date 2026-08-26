@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { AlertCircle } from "lucide-react";
 import type { AuthUiState } from "@/hooks/use-auth-form";
 
 interface AuthStateMessageProps {
@@ -8,7 +8,7 @@ interface AuthStateMessageProps {
 
 const COPY_BY_STATE: Record<AuthUiState, { body: string; title: string }> = {
   error: {
-    body: "Revisá tus datos y volvé a intentar. No perdimos el contexto del formulario.",
+    body: "Credenciales incorrectas. Intentá nuevamente.",
     title: "Hubo un problema al autenticarte",
   },
   idle: {
@@ -28,19 +28,25 @@ const COPY_BY_STATE: Record<AuthUiState, { body: string; title: string }> = {
 export function AuthStateMessage({ errorMessage, state }: AuthStateMessageProps) {
   const copy = COPY_BY_STATE[state];
 
+  if (state !== "error") {
+    return (
+      <div className="sr-only" data-testid="auth-state-message">
+        <p>{copy.title}</p>
+        <p>{copy.body}</p>
+      </div>
+    );
+  }
+
   return (
     <div
-      className={cn(
-        "rounded-2xl border px-4 py-3 text-sm",
-        state === "error" && "border-red-200 bg-red-50 text-error",
-        state === "idle" && "border-primary/15 bg-primary/5 text-on-surface-variant",
-        state === "loading" && "border-primary/15 bg-primary/5 text-primary",
-        state === "signed-in" && "border-emerald-200 bg-emerald-50 text-emerald-700"
-      )}
+      className="mb-[18px] flex items-center gap-3 rounded-xl border border-[#e3aaa4] bg-[#fff1ef] px-4 py-3 text-sm text-[#8c241e]"
       data-testid="auth-state-message"
     >
-      <p className="font-semibold">{copy.title}</p>
-      <p className="mt-1 text-sm">{state === "error" && errorMessage ? errorMessage : copy.body}</p>
+      <AlertCircle className="h-5 w-5 shrink-0 text-error" />
+      <div>
+        <p className="font-semibold">{copy.title}</p>
+        <p className="text-[13px]">{errorMessage || copy.body}</p>
+      </div>
     </div>
   );
 }

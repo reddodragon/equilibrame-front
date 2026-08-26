@@ -1,5 +1,12 @@
 import { AuthForm } from "@/components/auth/auth-form";
 
-export default function RegisterPage() {
-  return <AuthForm mode="register" />;
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ for?: string }>;
+}) {
+  const params = await searchParams;
+  return (
+    <AuthForm audience={params.for === "reseller" ? "reseller" : undefined} mode="register" />
+  );
 }

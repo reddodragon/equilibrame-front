@@ -34,9 +34,18 @@ export function AuthCallbackHandler() {
     hasHandled.current = true;
 
     void completeGoogleAuth(accessToken)
-      .then(() => {
+      .then((user) => {
         setErrorMessage(null);
-        router.replace("/");
+        const returnTo = window.sessionStorage.getItem("auth:return-to") ?? "/";
+        window.sessionStorage.removeItem("auth:return-to");
+        const hasResellerAccess =
+          user.role === "ENTREPRENEUR" || user.role === "ADMIN";
+
+        router.replace(
+          returnTo === "/revendedores" && !hasResellerAccess
+            ? "/revendedores?access=not-approved"
+            : returnTo
+        );
       })
       .catch((error) => {
         const nextMessage =

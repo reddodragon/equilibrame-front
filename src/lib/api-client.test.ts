@@ -20,7 +20,7 @@ const mockUser: AuthUser = {
   lastName: "Tester",
   phone: null,
   provider: "LOCAL",
-  role: "CUSTOMER",
+  role: "USER",
   updatedAt: "2026-06-11T12:00:00.000Z",
 };
 

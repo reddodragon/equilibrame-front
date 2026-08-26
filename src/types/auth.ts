@@ -1,5 +1,5 @@
-export type UserRole = string;
-export type AuthProviderName = string;
+export type UserRole = "USER" | "ENTREPRENEUR" | "ADMIN";
+export type AuthProviderName = "LOCAL" | "GOOGLE";
 
 export interface AuthUser {
   id: string;

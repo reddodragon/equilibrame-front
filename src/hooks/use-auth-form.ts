@@ -23,12 +23,12 @@ const REDIRECT_DELAY_MS = 450;
 export const AUTH_COPY = {
   login: {
     alternateHref: "/register",
-    alternateLabel: "Crear cuenta",
+    alternateLabel: "Creala acá",
     description:
-      "Ingresá con tu cuenta para revisar pedidos, precios mayoristas y beneficios exclusivos.",
-    eyebrow: "Frontend Auth",
+      "Ingresá con tus datos para continuar tu experiencia Equilíbrame.",
+    eyebrow: "Bienvenido de nuevo",
     submitLabel: "Ingresar",
-    title: "Bienvenida de vuelta",
+    title: "Iniciá sesión",
   },
   register: {
     alternateHref: "/login",
@@ -77,9 +77,32 @@ function toPayload(mode: AuthMode, values: AuthFormValues) {
   };
 }
 
-export function useAuthForm(mode: AuthMode) {
+export function useAuthForm(mode: AuthMode, audience?: "reseller") {
   const router = useRouter();
-  const { errorMessage, isAuthenticated, login, register, setErrorMessage, status } = useAuth();
+  const {
+    errorMessage,
+    isAuthenticated,
+    login,
+    register,
+    setErrorMessage,
+    status,
+    user,
+  } = useAuth();
+  const isResellerFlow = audience === "reseller";
+  const returnTo = isResellerFlow ? "/revendedores" : "/";
+  const copy = isResellerFlow
+    ? {
+        ...AUTH_COPY[mode],
+        alternateHref:
+          mode === "login" ? "/register?for=reseller" : "/login?for=reseller",
+        description:
+          mode === "login"
+            ? "Ingresá para validar tu cuenta y acceder al espacio exclusivo para revendedores."
+            : "Creá tu cuenta. El acceso exclusivo se habilita únicamente cuando tu perfil está aprobado como revendedor.",
+        eyebrow: mode === "login" ? "Acceso para revendedores" : "Cuenta de revendedor",
+        title: mode === "login" ? "Ingresá a tu espacio" : "Creá tu cuenta",
+      }
+    : AUTH_COPY[mode];
   const [submissionState, setSubmissionState] = React.useState<AuthUiState>("idle");
   const form = useForm<AuthFormValues>({
     defaultValues: {
@@ -101,13 +124,19 @@ export function useAuthForm(mode: AuthMode) {
     }
 
     const timeoutId = window.setTimeout(() => {
-      router.replace("/");
+      const hasResellerAccess =
+        user?.role === "ENTREPRENEUR" || user?.role === "ADMIN";
+      router.replace(
+        isResellerFlow && !hasResellerAccess
+          ? "/revendedores?access=not-approved"
+          : returnTo
+      );
     }, REDIRECT_DELAY_MS);
 
     return () => {
       window.clearTimeout(timeoutId);
     };
-  }, [router, uiState]);
+  }, [isResellerFlow, returnTo, router, uiState, user?.role]);
 
   const onSubmit = form.handleSubmit(async (values) => {
     setSubmissionState("loading");
@@ -128,13 +157,15 @@ export function useAuthForm(mode: AuthMode) {
   });
 
   return {
-    copy: AUTH_COPY[mode],
+    copy,
     errorMessage,
     form,
     googleAuthUrl: authService.getGoogleAuthCallbackUrl(),
     isBusy: uiState === "loading" || uiState === "signed-in",
+    isResellerFlow,
     mode,
     onSubmit,
+    returnTo,
     uiState,
   };
 }

@@ -15,7 +15,17 @@ const copy = {
   title: "Bienvenida de vuelta",
 };
 
-function Harness({ state, errorMessage = null }: { errorMessage?: string | null; state: AuthUiState }) {
+function Harness({
+  state,
+  errorMessage = null,
+  isResellerFlow = false,
+  mode = "login",
+}: {
+  errorMessage?: string | null;
+  isResellerFlow?: boolean;
+  mode?: "login" | "register";
+  state: AuthUiState;
+}) {
   const form = useForm<AuthFormValues>({
     defaultValues: {
       email: "",
@@ -33,8 +43,10 @@ function Harness({ state, errorMessage = null }: { errorMessage?: string | null;
       form={form}
       googleAuthUrl="https://accounts.google.com/mock"
       isBusy={state === "loading" || state === "signed-in"}
-      mode="login"
+      isResellerFlow={isResellerFlow}
+      mode={mode}
       onSubmit={(event) => event.preventDefault()}
+      returnTo="/"
       uiState={state}
     />
   );
@@ -68,5 +80,31 @@ describe("AuthFormPanel login states", () => {
 
     expect(screen.getByText("Sesión iniciada correctamente")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sesión lista" })).toBeDisabled();
+  });
+
+  it("permite alternar el registro personal y el registro para revendedores", () => {
+    render(<Harness mode="register" state="idle" />);
+
+    expect(screen.getByRole("link", { name: "Cuenta personal" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    expect(screen.getByRole("link", { name: "Quiero revender" })).toHaveAttribute(
+      "href",
+      "/register?for=reseller"
+    );
+  });
+
+  it("marca como activo el registro para revendedores", () => {
+    render(<Harness isResellerFlow mode="register" state="idle" />);
+
+    expect(screen.getByRole("link", { name: "Quiero revender" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    expect(screen.getByRole("link", { name: "Cuenta personal" })).toHaveAttribute(
+      "href",
+      "/register"
+    );
   });
 });
