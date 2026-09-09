@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { BotanicalLeafRight, BotanicalLeafLeft, BotanicalFlyerPlaceholder } from "@/components/fairs/fair-illustrations";
+import { useFairs, fairKeys } from "@/hooks/use-fairs";
 import {
   Calendar,
   MapPin,
@@ -19,192 +21,18 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/use-auth";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   fairsService,
   type CreateFairInput,
   type Fair,
 } from "@/services/fairs-service";
 
-// Componentes botánicos decorativos
-function BotanicalLeafRight({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <path
-        d="M10 90C30 80 50 50 50 10"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeLinecap="round"
-      />
-      <path
-        d="M32 68C20 65 15 55 20 48C28 45 35 55 32 68Z"
-        fill="currentColor"
-        fillOpacity="0.08"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-      <path
-        d="M44 44C32 40 28 30 33 24C41 20 48 30 44 44Z"
-        fill="currentColor"
-        fillOpacity="0.08"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-      <path
-        d="M38 72C48 75 55 68 53 60C50 50 40 60 38 72Z"
-        fill="currentColor"
-        fillOpacity="0.08"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-      <path
-        d="M48 48C58 50 65 42 63 34C60 25 50 35 48 48Z"
-        fill="currentColor"
-        fillOpacity="0.08"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-      <path
-        d="M50 10C53 22 47 30 40 28C35 25 42 12 50 10Z"
-        fill="currentColor"
-        fillOpacity="0.08"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      />
-    </svg>
-  );
-}
-
-function BotanicalLeafLeft({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <g transform="scale(-1, 1) translate(-100, 0)">
-        <path
-          d="M10 90C30 80 50 50 50 10"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeLinecap="round"
-        />
-        <path
-          d="M32 68C20 65 15 55 20 48C28 45 35 55 32 68Z"
-          fill="currentColor"
-          fillOpacity="0.08"
-          stroke="currentColor"
-          strokeWidth="0.8"
-        />
-        <path
-          d="M44 44C32 40 28 30 33 24C41 20 48 30 44 44Z"
-          fill="currentColor"
-          fillOpacity="0.08"
-          stroke="currentColor"
-          strokeWidth="0.8"
-        />
-        <path
-          d="M38 72C48 75 55 68 53 60C50 50 40 60 38 72Z"
-          fill="currentColor"
-          fillOpacity="0.08"
-          stroke="currentColor"
-          strokeWidth="0.8"
-        />
-        <path
-          d="M48 48C58 50 65 42 63 34C60 25 50 35 48 48Z"
-          fill="currentColor"
-          fillOpacity="0.08"
-          stroke="currentColor"
-          strokeWidth="0.8"
-        />
-        <path
-          d="M50 10C53 22 47 30 40 28C35 25 42 12 50 10Z"
-          fill="currentColor"
-          fillOpacity="0.08"
-          stroke="currentColor"
-          strokeWidth="0.8"
-        />
-      </g>
-    </svg>
-  );
-}
-
-// Componente de flyer botánico generativo por código para ferias sin imagen cargada
-function BotanicalFlyerPlaceholder({ title, date, location }: { title: string; date: string; location: string }) {
-  return (
-    <div className="relative w-full h-full min-h-[300px] bg-gradient-to-br from-[#17362e] to-[#0c1f1a] overflow-hidden flex flex-col justify-between p-6 text-white border-b border-surface-container/60 select-none">
-      {/* Círculos y hojas decorativas de fondo */}
-      <div className="absolute top-[-10%] right-[-10%] w-48 h-48 rounded-full bg-accent-mint/5 blur-2xl pointer-events-none" />
-      <div className="absolute bottom-[-10%] left-[-10%] w-48 h-48 rounded-full bg-accent-warm/5 blur-2xl pointer-events-none" />
-      <BotanicalLeafLeft className="absolute -left-12 -bottom-12 w-48 h-48 text-accent-mint/10 pointer-events-none rotate-12" />
-
-      {/* Marca / Branding superior */}
-      <div className="relative z-10 flex justify-between items-center">
-        <span className="font-display text-sm tracking-[0.3em] font-light text-accent-mint/80">
-          EQULI
-        </span>
-        <span className="font-label text-[9px] font-bold uppercase tracking-widest text-accent-warm bg-white/5 border border-white/10 px-2.5 py-1 rounded-full backdrop-blur-xs">
-          Evento Oficial
-        </span>
-      </div>
-
-      {/* Info central de la feria */}
-      <div className="relative z-10 my-auto text-center px-2 py-4">
-        <span className="font-label text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-warm block mb-2">
-          Invitación Especial
-        </span>
-        <h4 className="font-display text-lg sm:text-xl font-medium leading-snug tracking-wide text-white/95 balance mb-1">
-          {title}
-        </h4>
-        <div className="w-8 h-[1px] bg-accent-mint/40 mx-auto my-3" />
-        <p className="text-xs text-white/70 italic max-w-[200px] mx-auto line-clamp-2">
-          {location}
-        </p>
-      </div>
-
-      {/* Info inferior de fecha */}
-      <div className="relative z-10 pt-4 border-t border-white/5 flex items-center justify-between text-[10px] text-white/60">
-        <span className="font-label tracking-wider uppercase font-semibold">Te Esperamos</span>
-        <span className="font-semibold text-accent-mint tracking-wide">{date.split(" y ")[0] || date}</span>
-      </div>
-    </div>
-  );
-}
-
-// Fallback estático en caso de que no haya ferias cargadas en la BD
-const FALLBACK_FAIRS: Omit<Fair, "id" | "createdAt" | "updatedAt">[] = [
-  {
-    title: "Feria de Bienestar & Diseño Orgánico",
-    date: "Sábado 24 y Domingo 25 de Octubre",
-    location: "Plaza Alemania, Palermo (CABA)",
-    hours: "11:00 a 19:00 hs",
-    description: "Un encuentro enfocado en la vida consciente y el diseño sustentable. Vení a probar en vivo todas nuestras esencias puras, difusores de varillas, y nuestra nueva línea textil. ¡Tendremos promos especiales por el fin de semana!",
-    tag: "Próxima fecha",
-    imageUrl: null,
-  },
-  {
-    title: "Encuentro Botánico de Primavera",
-    date: "Sábado 7 de Noviembre",
-    location: "Paseo de la Costa, Vicente López (GBA)",
-    hours: "12:00 a 20:00 hs",
-    description: "Estaremos compartiendo una jornada dedicada a las plantas, aromas y la decoración de exteriores. Te esperamos en nuestro stand con todos los perfumes de autor y lámparas de sal talladas a mano.",
-    tag: "Noviembre",
-    imageUrl: null,
-  }
-];
-
 export default function NovedadesPage() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
-  const isAdmin = user?.role === "ADMIN";
+  const isDemo = fairsService.source === "demo";
+  const isAdmin = user?.role === "ADMIN" && !isDemo;
 
   // Estados locales
   const [email, setEmail] = React.useState("");
@@ -227,30 +55,15 @@ export default function NovedadesPage() {
   const [formImageUrl, setFormImageUrl] = React.useState<string | null>(null);
   const [isUploading, setIsUploading] = React.useState(false);
 
-  // Fetch de Ferias
-  const { data: dbFairs, isLoading: isFairsLoading } = useQuery<Fair[]>({
-    queryKey: ["fairs"],
-    queryFn: () => fairsService.getAll(),
-  });
-
-  // Combinar con Fallbacks si la base de datos está vacía
-  const fairs = React.useMemo(() => {
-    if (!dbFairs || dbFairs.length === 0) {
-      return FALLBACK_FAIRS.map((f, i) => ({
-        ...f,
-        id: `fallback-${i}`,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      })) as Fair[];
-    }
-    return dbFairs;
-  }, [dbFairs]);
+  const fairsQuery = useFairs();
+  const fairs = fairsQuery.data ?? [];
+  const isFairsLoading = fairsQuery.isPending;
 
   // Mutations
   const createMutation = useMutation({
     mutationFn: (newFair: CreateFairInput) => fairsService.create(newFair),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["fairs"] });
+      queryClient.invalidateQueries({ queryKey: fairKeys.all });
       closeForm();
     },
   });
@@ -259,7 +72,7 @@ export default function NovedadesPage() {
     mutationFn: ({ id, data }: { id: string; data: Partial<CreateFairInput> }) =>
       fairsService.update(id, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["fairs"] });
+      queryClient.invalidateQueries({ queryKey: fairKeys.all });
       closeForm();
     },
   });
@@ -267,7 +80,7 @@ export default function NovedadesPage() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => fairsService.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["fairs"] });
+      queryClient.invalidateQueries({ queryKey: fairKeys.all });
     },
   });
 
@@ -424,6 +237,12 @@ export default function NovedadesPage() {
               Te invitamos a visitarnos en nuestro stand. Vas a poder oler todas nuestras fragancias, comprar directo y charlar con nosotros.
             </p>
 
+            {isDemo && (
+              <p role="status" className="text-sm font-semibold text-primary">
+                Modo demostración: fechas y lugares de ejemplo, no eventos confirmados.
+                La edición está deshabilitada en este modo.
+              </p>
+            )}
             {isAdmin && (
               <div className="pt-4 flex justify-center">
                 <button
@@ -441,6 +260,13 @@ export default function NovedadesPage() {
             {isFairsLoading ? (
               <div className="flex justify-center items-center py-16 col-span-full">
                 <Loader2 className="h-10 w-10 animate-spin text-accent-warm" />
+              </div>
+            ) : fairsQuery.isError ? (
+              <div role="alert" className="col-span-full text-center text-primary">
+                <p>No pudimos cargar las ferias.</p>
+                <Button type="button" onClick={() => void fairsQuery.refetch()} className="mt-4">
+                  Reintentar
+                </Button>
               </div>
             ) : fairs.length === 0 ? (
               <p className="text-center text-on-surface-variant italic col-span-full">No hay próximas ferias agendadas en este momento.</p>
