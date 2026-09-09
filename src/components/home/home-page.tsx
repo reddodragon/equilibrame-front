@@ -46,40 +46,6 @@ function HeroAccent({ accent }: { accent: HomeHeroVisualAccent }): React.ReactNo
 }
 
 // Componentes decorativos de naturaleza (SVGs)
-function BotanicalMonstera({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Tallo principal */}
-      <path
-        d="M50 95 L50 30"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeLinecap="round"
-      />
-      {/* Cuerpo de la hoja (Monstera) */}
-      <path
-        d="M50 85 C35 85 22 78 22 70 C22 66 26 65 30 67 C32 68 34 68 35 67 C25 61 18 55 18 47 C18 43 23 42 27 45 C30 47 34 48 35 45 C28 35 22 26 30 20 C34 17 38 21 40 25 C42 29 44 32 46 30 C45 22 46 15 50 15 C54 15 55 22 54 30 C56 32 58 29 60 25 C62 21 66 17 70 20 C78 26 72 35 65 45 C66 48 70 47 73 45 C77 42 82 43 82 47 C82 55 75 61 65 67 C66 68 68 68 70 67 C74 65 78 66 78 70 C78 78 65 85 50 85 Z"
-        fill="currentColor"
-        fillOpacity="0.08"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        strokeLinejoin="round"
-      />
-      {/* Nervaduras internas */}
-      <path d="M50 65 Q 40 60 30 58" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" opacity="0.4" />
-      <path d="M50 55 Q 60 50 70 48" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" opacity="0.4" />
-      <path d="M50 45 Q 42 40 35 35" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" opacity="0.4" />
-      <path d="M50 35 Q 58 30 65 25" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" opacity="0.4" />
-    </svg>
-  );
-}
-
 function BotanicalEucalyptus({ className }: { className?: string }) {
   return (
     <svg
@@ -183,7 +149,6 @@ function HomeHeroSection(): React.ReactNode {
   return (
     <section className="relative overflow-hidden bg-[#fcfbfa]">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#ffffff_0%,#fcfbfa_50%,#f7f2ed_100%)]" />
-      <BotanicalMonstera className="absolute left-[-8%] top-[10%] w-[32rem] h-[32rem] text-accent-mint/10 pointer-events-none -rotate-[15deg] hidden lg:block" />
       <div className="absolute inset-x-0 top-0 h-full overflow-hidden opacity-15">
         {heroVisualAccents.map((accent, index) => (
           <HeroAccent key={`${accent.kind}-${index}`} accent={accent} />
