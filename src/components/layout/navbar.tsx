@@ -7,6 +7,7 @@ import { Menu, Search, ShoppingBag, User } from "lucide-react";
 import { useCartCount } from "@/hooks/use-cart-count";
 import { useCartStore } from "@/stores/cart-store";
 import { SidebarMenu } from "@/components/layout/sidebar-menu";
+import { useAuth } from "@/hooks/use-auth";
 
 const desktopLinks = [
   { href: "/tienda", name: "Productos" },
@@ -16,6 +17,7 @@ const desktopLinks = [
 ];
 
 export function Navbar() {
+  const { user } = useAuth();
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
   const cartItemCount = useCartCount();
   const setIsOpenStore = useCartStore((state) => state.setIsOpen);
@@ -63,6 +65,11 @@ export function Navbar() {
         </Link>
 
         <div className="flex flex-1 items-center justify-end gap-2 md:gap-4">
+          {user?.isActive && user.role === "ADMIN" && (
+            <Link href="/admin" className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-primary underline underline-offset-4">
+              Panel
+            </Link>
+          )}
           <button
             type="button"
             className="hidden h-10 w-10 items-center justify-center text-on-surface transition-colors hover:text-accent-warm md:inline-flex"

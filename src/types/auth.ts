@@ -1,4 +1,4 @@
-export type UserRole = "USER" | "ENTREPRENEUR" | "ADMIN";
+export type UserRole = "USER" | "ENTREPRENEUR" | "ADMIN" | "EMPLOYEE";
 export type AuthProviderName = "LOCAL" | "GOOGLE";
 
 export interface AuthUser {
