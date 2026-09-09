@@ -23,6 +23,11 @@
 # misc
 .DS_Store
 *.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.sql.gz
 
 # debug
 *.log
@@ -44,3 +49,4 @@ next-env.d.ts
 
 # temp files
 .tmp-*
+.worktrees/
